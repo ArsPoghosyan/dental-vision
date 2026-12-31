@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dental-vision"
+version = "0.1.0"
+description = "Tooth detection, finding classification and 3D segmentation in PyTorch"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.14",
+    "torchvision>=0.29",
+    "timm",
+    "torchmetrics",
+    "numpy",
+    "pandas",
+    "pillow",
+    "imagehash",
+    "pyyaml",
+    "matplotlib",
+    "tqdm",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

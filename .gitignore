@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.idea/
+.env
+
+# leading slash matters: without it, src/dental_vision/data/ is ignored too
+/data/
+/checkpoints/
+/runs/
+/wandb/
+*.pt
+*.pth
+
+.claude/
+CLAUDE.md
