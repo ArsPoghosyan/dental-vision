@@ -1,0 +1,4 @@
+subset_a,file_a,subset_b,file_b
+disease,train_704.png,unlabelled,train_339.png
+quadrant,train_162.png,quadrant,train_536.png
+unlabelled,train_1328.png,unlabelled,train_46.png

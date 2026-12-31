@@ -18,6 +18,7 @@ import pandas as pd
 from PIL import Image
 
 from dental_vision.data.dentex import XrayRecord
+from dental_vision.data.disjoint_sets import DisjointSets
 
 PHASH_SIDE = 16  # Produces 256 bits. All panoramics look alike, so 64 bits separate them poorly.
 
@@ -79,22 +80,12 @@ def group_duplicates(
         [np.frombuffer(bytes.fromhex(phash_by_pixels[sha]), np.uint8) for sha in distinct]
     )
 
-    parent = list(range(len(distinct)))
-
-    def root(i: int) -> int:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
+    sets = DisjointSets()
     for i in range(len(distinct)):
         distances = np.bitwise_count(bits[i] ^ bits[i + 1 :]).sum(axis=1)
         for offset in np.flatnonzero(distances <= max_distance):
-            low, high = sorted((root(i), root(i + 1 + int(offset))))
-            parent[high] = low
-
-    group_of = {sha: distinct[root(i)][:12] for i, sha in enumerate(distinct)}
-    return [group_of[p.pixel_sha256] for p in prints]
+            sets.union(distinct[i], distinct[i + 1 + int(offset)])
+    return [sets.find(p.pixel_sha256)[:12] for p in prints]
 
 
 def subset_overlap(manifest: pd.DataFrame) -> pd.DataFrame:
