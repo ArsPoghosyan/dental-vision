@@ -30,6 +30,6 @@ python scripts/download_data.py && python scripts/extract_data.py
 pytest
 ```
 
-## Data and limitations
+## License and limitations
 
-[DENTEX](https://huggingface.co/datasets/ibrahimhamamci/DENTEX) is used under CC BY-NC-SA 4.0 and is not redistributed here. It has no patient IDs, so images of one patient cannot be linked. This is an educational project, not a diagnostic device.
+The code is under the [MIT License](LICENSE); the data is not. [DENTEX](https://huggingface.co/datasets/ibrahimhamamci/DENTEX) is used under CC BY-NC-SA 4.0 and is not redistributed here. It has no patient IDs, so images of one patient cannot be linked. This is an educational project, not a diagnostic device.

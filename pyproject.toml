@@ -7,6 +7,8 @@ name = "dental-vision"
 version = "0.1.0"
 description = "Tooth detection, finding classification and 3D segmentation in PyTorch"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "torch>=2.14",
